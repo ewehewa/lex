@@ -74,19 +74,27 @@ class ViewsController extends Controller
             'title' => 'Customer Dashboard',
             'total_deposited' => $total_deposited,
             'total_withdrawal' => $total_withdrawal,
-            'total_withdrawal_pending'=> $total_withdrawal_pending,
+            'total_withdrawal_pending' => $total_withdrawal_pending,
             'total_deposited_pending' => $total_deposited_pending,
             'withdrawals' => Withdrawal::where('user', Auth::user()->id)->orderBy('id', 'desc')->take(6)
-                    ->get(),
+                ->get(),
             'cards' => \App\Models\Card::where('user_id', Auth::user()->id)->orderBy('id', 'desc')->get(),
-            'deposits' =>Deposit::where('user', Auth::user()->id)->orderBy('id', 'desc')->take(4)
-                    ->get(),
+            'deposits' => Deposit::where('user', Auth::user()->id)->orderBy('id', 'desc')->take(4)
+                ->get(),
             'trading_accounts' => Mt4Details::where('client_id', Auth::user()->id)->count(),
             'plans' => User_plans::where('user', Auth::user()->id)->where('active', 'yes')->orderByDesc('id')->skip(0)->take(2)->get(),
             't_history' => Tp_Transaction::where('user', Auth::user()->id)
                 ->where('type', '<>', 'ROI')
                 ->orderByDesc('id')->skip(0)->take(10)
                 ->get(),
+        ]);
+    }
+
+    //Frozen account route
+    public function frozen()
+    {
+        return view('user.frozen', [
+            'title' => 'Account Frozen',
         ]);
     }
 
@@ -119,56 +127,56 @@ class ViewsController extends Controller
         ));
     }
 
-//return localtransfer account form view
-public function localtransfer()
-{
-    return view('user.localtransfer')->with(array(
-        'title' => 'Local Transfer',
-    ));
-}
-//return code1 account form view
-public function code1()
-
-{
-    if(auth::user()->transferaction==1){
-       return back();
+    //return localtransfer account form view
+    public function localtransfer()
+    {
+        return view('user.localtransfer')->with(array(
+            'title' => 'Local Transfer',
+        ));
     }
-    return view('user.code1')->with(array(
-        'title' => 'Transfer Code',
-    ));
-}
+    //return code1 account form view
+    public function code1()
 
-//return code2 account form view
-public function code2()
-{
-     if(auth::user()->transferaction==1){
-       return back();
+    {
+        if (auth::user()->transferaction == 1) {
+            return back();
+        }
+        return view('user.code1')->with(array(
+            'title' => 'Transfer Code',
+        ));
     }
-    return view('user.code2')->with(array(
-        'title' => 'Transfer Code',
-    ));
-}
 
-
-//return code2 account form view
-public function code3()
-{
-     if(auth::user()->transferaction==1){
-       return back();
+    //return code2 account form view
+    public function code2()
+    {
+        if (auth::user()->transferaction == 1) {
+            return back();
+        }
+        return view('user.code2')->with(array(
+            'title' => 'Transfer Code',
+        ));
     }
-    return view('user.code3')->with(array(
-        'title' => 'Transfer Code',
-    ));
-}
 
 
-//return add international Transfer account form view
-public function internationaltransfer()
-{
-    return view('user.international')->with(array(
-        'title' => 'International Transfer',
-    ));
-}
+    //return code2 account form view
+    public function code3()
+    {
+        if (auth::user()->transferaction == 1) {
+            return back();
+        }
+        return view('user.code3')->with(array(
+            'title' => 'Transfer Code',
+        ));
+    }
+
+
+    //return add international Transfer account form view
+    public function internationaltransfer()
+    {
+        return view('user.international')->with(array(
+            'title' => 'International Transfer',
+        ));
+    }
     //support route
     public function support()
     {
@@ -179,14 +187,14 @@ public function internationaltransfer()
     }
 
 
-     //pin route
-     public function pin()
-     {
-         return view('user.pin')
-             ->with(array(
-                 'title' => 'Verify Pin',
-             ));
-     }
+    //pin route
+    public function pin()
+    {
+        return view('user.pin')
+            ->with(array(
+                'title' => 'Verify Pin',
+            ));
+    }
 
     //Trading history route
     public function tradinghistory()
@@ -352,7 +360,7 @@ public function internationaltransfer()
     public function verifyaccount()
     {
         if (Auth::user()->account_verify == 'Verified') {
-             return redirect()->route('dashboard')->with('success', 'Congratulations!! Your account has been verified.');
+            return redirect()->route('dashboard')->with('success', 'Congratulations!! Your account has been verified.');
         }
         return view('user.verify', [
             'title' => 'Verify your Account',
@@ -394,13 +402,13 @@ public function internationaltransfer()
         ]);
     }
 
-     //return code1 account form view
-public function loan()
-{
-    return view('user.loan')->with(array(
-        'title' => 'Loan Application',
-    ));
-}
+    //return code1 account form view
+    public function loan()
+    {
+        return view('user.loan')->with(array(
+            'title' => 'Loan Application',
+        ));
+    }
     public function binanceSuccess()
     {
         return redirect()->route('deposits')->with('success', 'Your Deposit was successful, please wait while it is confirmed. You will receive a notification regarding the status of your deposit.');
@@ -413,28 +421,28 @@ public function loan()
 
 
     public function pinstatus(Request $request)
-{
-    $user = Auth::user();
-    
-    // Validate PIN
-    if($request->pin != $user->pin){
+    {
+        $user = Auth::user();
+
+        // Validate PIN
+        if ($request->pin != $user->pin) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid PIN. Please try again.'
+            ]);
+        }
+
+        // Update PIN status
+        User::where('id', $user->id)
+            ->update([
+                'pinstatus' => '0'
+            ]);
+
+        // Return success response
         return response()->json([
-            'success' => false,
-            'message' => 'Invalid PIN. Please try again.'
+            'success' => true,
+            'message' => 'PIN verified successfully',
+            'redirect' => route('dashboard')
         ]);
     }
-    
-    // Update PIN status
-    User::where('id', $user->id)
-        ->update([
-            'pinstatus' => '0'
-        ]);
-    
-    // Return success response
-    return response()->json([
-        'success' => true,
-        'message' => 'PIN verified successfully',
-        'redirect' => route('dashboard')
-    ]);
-}
 }

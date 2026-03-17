@@ -195,6 +195,8 @@ Route::middleware(['isadmin', '2fa'])->prefix('admin')->group(function () {
 
 	Route::get('dashboard/dormant/{id}', [ManageUsersController::class, 'dormant']);
 	Route::get('dashboard/undormant/{id}', [ManageUsersController::class, 'undormant']);
+	Route::get('dashboard/freeze-account/{id}', [ManageUsersController::class, 'freezeAccount']);
+	Route::get('dashboard/unfreeze-account/{id}', [ManageUsersController::class, 'unfreezeAccount']);
 	Route::get('dashboard/uublock/{id}', [ManageUsersController::class, 'ublock']);
 	Route::get('dashboard/uunblock/{id}', [ManageUsersController::class, 'unblock']);
 	Route::get('dashboard/delsystemuser/{id}', [ManageUsersController::class, 'delsystemuser']);
@@ -321,7 +323,7 @@ Route::middleware(['isadmin', '2fa'])->prefix('admin')->group(function () {
 
 
 	// Card delivery request management routes
-	Route::get('/admin/dashboard/manage-card-requests', [App\Http\Controllers\Admin\VirtualCardController::class, 'manageCardRequests'])->name('manage-card-requests'); 
+	Route::get('/admin/dashboard/manage-card-requests', [App\Http\Controllers\Admin\VirtualCardController::class, 'manageCardRequests'])->name('manage-card-requests');
 	Route::get('/admin/dashboard/view-card-request/{id}', [App\Http\Controllers\Admin\VirtualCardController::class, 'viewCardRequest'])->name('view-card-request');
 	Route::post('/admin/dashboard/approve-card-request/{id}', [App\Http\Controllers\Admin\VirtualCardController::class, 'approveCardRequest'])->name('approve-card-request');
 	Route::post('/admin/dashboard/decline-card-request/{id}', [App\Http\Controllers\Admin\VirtualCardController::class, 'declineCardRequest'])->name('decline-card-request');

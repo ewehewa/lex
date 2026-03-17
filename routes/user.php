@@ -44,9 +44,13 @@ Route::get('/ref/{id}', 'App\Http\Controllers\Controller@ref')->name('ref');
 
 /*    Dashboard and user features routes  */
 // Views routes
-Route::middleware(['auth:sanctum', 'verified', 'complete.kyc'])->get('/dashboard', [ViewsController::class, 'dashboard'])->name('dashboard');
-
 Route::middleware(['auth:sanctum', 'verified'])->prefix('dashboard')->group(function () {
+	Route::get('account-frozen', [ViewsController::class, 'frozen'])->name('account.frozen');
+});
+
+Route::middleware(['auth:sanctum', 'verified', 'check.frozen', 'complete.kyc'])->get('/dashboard', [ViewsController::class, 'dashboard'])->name('dashboard');
+
+Route::middleware(['auth:sanctum', 'verified', 'check.frozen'])->prefix('dashboard')->group(function () {
 
 	// Verify account route
 	Route::post('verifyaccount', [VerifyController::class, 'verifyaccount'])->name('kycsubmit');
