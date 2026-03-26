@@ -86,19 +86,19 @@ class TopupController extends Controller
                 $bala =  $user_bal +$request->amount;
               
                if($request['notifymailuser']==1){
-                 // send notification
          $settings=Settings::where('id', '=', '1')->first();
+         $currency_symbol = config('currencies.' . $user->currency, $settings->s_currency);
          $date  = Carbon::parse($dp->created_at)->toDayDateTimeString();
         $message = "Your account have been Credited.
         \r\nDetails of the transaction are shown below;
         \r\nAccount Number: $user->usernumber
         \r\nAccount Name: $user->name $user->middlename $user->lastname
          \r\nDescription: $request->Description
-         \r\nTotal Amount:$request->amount$settings->s_currency
+         \r\nTotal Amount:$currency_symbol$request->amount
          \r\nDate: $date
-         \r\nAvailable Balance:$bala$settings->s_currency";
+         \r\nAvailable Balance:$currency_symbol$bala";
            
-        $subject ="Credit alert Notification[$request->amount$settings->s_currency]";
+        $subject ="Credit alert Notification[$currency_symbol$request->amount]";
         Mail::to( $user->email)->send(new NewNotification($message, $subject, $user->name));
 
         
@@ -109,9 +109,9 @@ class TopupController extends Controller
      \nAccount Number: $dp->accountnumber
      \nAccount Name: $user->name $user->middlename $user->lastname
      \nDescription: $request->Description
-     \nTotal Amount:$request->amount$settings->s_currency
+     \nTotal Amount:$currency_symbol$request->amount
      \nDate:$date
-     \nAvailable Balance:$bala$settings->s_currency";
+     \nAvailable Balance:$currency_symbol$bala";
   
         try {
   
@@ -195,16 +195,17 @@ class TopupController extends Controller
                   if($request['notifymailuser']==1){
                     // send notification
             $settings=Settings::where('id', '=', '1')->first();
+            $currency_symbol = config('currencies.' . $user->currency, $settings->s_currency);
             $date  = Carbon::parse($dp->created_at)->toDayDateTimeString();
            $message = "Your account have been Debited.
            \r\nDetails of the transaction are shown below;
            \r\nAccount Number: $user->usernumber
            \r\nAccount Name: $user->name $user->middlename $user->lastname
             \r\nDescription: $request->Description
-            \r\nTotal Amount: $request->amount$settings->s_currency
+            \r\nTotal Amount: $currency_symbol$request->amount
             \r\nDate: $date
-            \r\nAvailable Balance: $bala$settings->s_currency";
-           $subject ="Debit alert Notification[$request->amount$settings->s_currency]";
+            \r\nAvailable Balance: $currency_symbol$bala";
+           $subject ="Debit alert Notification[$currency_symbol$request->amount]";
            Mail::to( $user->email)->send(new NewNotification($message, $subject, $user->name ));
    
    
@@ -215,9 +216,9 @@ class TopupController extends Controller
         \nAccount Number: $dp->accountnumber
         \nAccount Name: $user->name $user->middlename $user->lastname
         \nDescription: $request->Description
-        \nTotal Amount: $request->amount$settings->s_currency
+        \nTotal Amount: $currency_symbol$request->amount
         \nDate:$date
-        \nAvailable Balance:$bala$settings->s_currency";
+        \nAvailable Balance:$currency_symbol$bala";
      
            try {
      
