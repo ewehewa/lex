@@ -66,7 +66,7 @@ h1, h2, h3, h4, h5, h6 {
   width: 100%;
   height: 100%;
   overflow: visible;
-  background: #fff url("temp/img/preloader.html") no-repeat center center;
+  background: #fff url("{{ asset('temp/img/preloader.html') }}") no-repeat center center;
 }
 
 /*--------------------------------------------------------------
@@ -418,7 +418,7 @@ h1, h2, h3, h4, h5, h6 {
 #hero {
   width: 100%;
   height: 80vh;
-  background: url(temp/custom/img/Career1.png) top center;
+  background: url("{{ asset('temp/custom/img/Career1.png') }}") top center;
   background-size: cover;
   overflow: hidden;
   position: relative;
@@ -509,7 +509,7 @@ h1, h2, h3, h4, h5, h6 {
 # About Section
 --------------------------------------------------------------*/
 #about {
-  background: url("temp/custom/img/about-bg.jpg");
+  background: url("{{ asset('temp/custom/img/about-bg.jpg') }}");
   background-size: cover;
   overflow: hidden;
   position: relative;
@@ -556,7 +556,7 @@ h1, h2, h3, h4, h5, h6 {
 #herod {
   width: 100%;
   height: 70vh;
-  background: url(temp/custom/img/bsv.jpg) top center;
+  background: url("{{ asset('temp/custom/img/bsv.jpg') }}") top center;
   background-size: cover;
   overflow: hidden;
   position: relative;
@@ -872,7 +872,7 @@ h1, h2, h3, h4, h5, h6 {
   min-height: 300px;
 }
 #venue .venue-info {
-  background: url("temp/custom/img/venue-info-bg.html") top center no-repeat;
+  background: url("{{ asset('temp/custom/img/venue-info-bg.html') }}") top center no-repeat;
   background-size: cover;
   position: relative;
   padding-top: 60px;

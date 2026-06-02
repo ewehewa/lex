@@ -55,7 +55,7 @@
       width: 100%;
       height: 100%;
       overflow: visible;
-      background: #fff url("temp/custom/img/preloader.html") no-repeat center center;
+      background: #fff url("{{ asset('temp/custom/img/preloader.html') }}") no-repeat center center;
     }
     
     /*--------------------------------------------------------------
@@ -407,7 +407,7 @@
     #hero {
       width: 100%;
       height: 100vh;
-      background: url('temp/custom/img/Event_Header.jpg') top center;
+      background: url("{{ asset('temp/custom/img/Event_Header.jpg') }}") top center;
       background-size: cover;
       overflow: hidden;
       position: relative;
@@ -583,7 +583,7 @@
     # About Section
     --------------------------------------------------------------*/
     #about {
-      background: url("temp/custom/img/about-bg.jpg");
+      background: url("{{ asset('temp/custom/img/about-bg.jpg') }}");
       background-size: cover;
       overflow: hidden;
       position: relative;
@@ -630,7 +630,7 @@
     #herod {
       width: 100%;
       height: 70vh;
-      background: url(temp/custom/img/bsv.jpg) top center;
+      background: url("{{ asset('temp/custom/img/bsv.jpg') }}") top center;
       background-size: cover;
       overflow: hidden;
       position: relative;
@@ -946,7 +946,7 @@
       min-height: 300px;
     }
     #venue .venue-info {
-      background: url("temp/custom/img/venue-info-bg.html") top center no-repeat;
+      background: url("{{ asset('temp/custom/img/venue-info-bg.html') }}") top center no-repeat;
       background-size: cover;
       position: relative;
       padding-top: 60px;
@@ -1516,7 +1516,7 @@
         <div class="row">
           <div class="col-lg-4 col-md-6">
             <div class="speaker" data-aos="fade-up" data-aos-delay="100">
-              <img src="temp/custom/img/micheal.jpg" alt="Speaker 1" class="img-fluid">
+              <img src="{{ asset('temp/custom/img/micheal.jpg') }}" alt="Speaker 1" class="img-fluid">
               <div class="details">
                 <h3><a href="#">Michael Hudson</a></h3>
                 <p>CEO {{$settings->site_name}} </p>
@@ -1530,7 +1530,7 @@
           </div>
           <div class="col-lg-4 col-md-6">
             <div class="speaker" data-aos="fade-up" data-aos-delay="200">
-              <img src="temp/custom/img/david.jpg" alt="Speaker 2" class="img-fluid">
+              <img src="{{ asset('temp/custom/img/david.jpg') }}" alt="Speaker 2" class="img-fluid">
               <div class="details">
                 <h3><a href="#">David Arakelian</a></h3>
                 <p>CTO</p>
@@ -1543,7 +1543,7 @@
           </div>
           <div class="col-lg-4 col-md-6">
             <div class="speaker" data-aos="fade-up" data-aos-delay="300">
-              <img src="temp/custom/img/nicola.jpg" alt="Speaker 3" class="img-fluid">
+              <img src="{{ asset('temp/custom/img/nicola.jpg') }}" alt="Speaker 3" class="img-fluid">
               <div class="details">
                 <h3><a href="#">Nichola Shillingford</a></h3>
                 <p>Head of Marketing</p>
@@ -1555,7 +1555,7 @@
           </div>
           <div class="col-lg-4 col-md-6">
             <div class="speaker" data-aos="fade-up" data-aos-delay="100">
-              <img src="temp/custom/img/lara.jpg" alt="Speaker 4" class="img-fluid">
+              <img src="{{ asset('temp/custom/img/lara.jpg') }}" alt="Speaker 4" class="img-fluid">
               <div class="details">
                 <h3><a href="#">Lara Port </a></h3>
                 <p>Careers & Wellbeing</p>
@@ -1567,7 +1567,7 @@
           </div>
           <div class="col-lg-4 col-md-6">
             <div class="speaker" data-aos="fade-up" data-aos-delay="200">
-              <img src="temp/custom/img/damien.jpg" alt="Speaker 5" class="img-fluid">
+              <img src="{{ asset('temp/custom/img/damien.jpg') }}" alt="Speaker 5" class="img-fluid">
               <div class="details">
                 <h3><a href="#">Damien Hartley</a></h3>
                 <p>Head of Brand & Design</p>
@@ -1579,7 +1579,7 @@
           </div>
           <div class="col-lg-4 col-md-6">
             <div class="speaker" data-aos="fade-up" data-aos-delay="300">
-              <img src="temp/custom/img/james.jpg" alt="Speaker 6" class="img-fluid">
+              <img src="{{ asset('temp/custom/img/james.jpg') }}" alt="Speaker 6" class="img-fluid">
               <div class="details">
                 <h3><a href="#">James Coughlan</a></h3>
                 <p>Relationship Manager</p>

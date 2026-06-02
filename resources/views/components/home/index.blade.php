@@ -15,7 +15,7 @@
                 <div class="v2" data-styles="bbox">
                     <div class="v2-bbox" style="background-color:#11131B">
                         <div class="v2-bbox__background" data-behavior="bbox" data-instance="bbox__ZXQ753">
-                            <video style="min-height: 320px" data-object-fit="none" data-object-position="center 86%" loop="" playsinline="" autoplay="" muted="" src="temp/custom/public/video/hero-frontpages-D.mp4" data-mobilesrc="temp/custom/public/video/hero-frontpages-D.mp4" type="video/mp4" poster="data:image/png;base64,">
+                            <video style="min-height: 320px" data-object-fit="none" data-object-position="center 86%" loop="" playsinline="" autoplay="" muted="" src="{{ asset('temp/custom/public/video/hero-frontpages-D.mp4') }}" data-mobilesrc="{{ asset('temp/custom/public/video/hero-frontpages-D.mp4') }}" type="video/mp4" poster="data:image/png;base64,">
                             </video>
                         </div>
                         <div class="v2-bbox__foreground">
@@ -161,7 +161,7 @@
 
         <div class="row gy-4">
           <div class="col-lg-6 position-relative align-self-start order-lg-last order-first">
-            <img src="temp/custom/img/Event_Header.jpg" class="img-fluid" alt="">
+            <img src="{{ asset('temp/custom/img/Event_Header.jpg') }}" class="img-fluid" alt="">
             <a href="#" class="glightbox play-btn"></a>
           </div>
           <div class="col-lg-6 content order-last  order-lg-first">
@@ -434,7 +434,7 @@
                     <div class="v2-bbox">
                         <div class="v2-bbox__background v2-bbox__background--bg-bottom-center" data-behavior="bbox" data-instance="bbox__DWXWX3">
                             <picture class="v2-picture v2-picture--background">
-                                <img alt="" class="" loading="lazy" data-object-fit="cover" data-object-position="bottom center" data-src="img/testimonials-bg.jpg" src="temp/custom/img/testimonials-bg.jpg"/>
+                                <img alt="" class="" loading="lazy" data-object-fit="cover" data-object-position="bottom center" data-src="img/testimonials-bg.jpg" src="{{ asset('temp/custom/img/testimonials-bg.jpg') }}"/>
                           </picture>
                         </div>
                       
