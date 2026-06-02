@@ -427,7 +427,7 @@ z-index: 9996;
 #hero {
 width: 100%;
 height: 70vh;
-background: url("{{ asset('temp/custom/img/black.jpg') }}") top center;
+background: url("{{ request()->getBasePath() }}/temp/custom/img/black.jpg") top center;
 background-size: cover;
 position: relative;
 padding: 0;

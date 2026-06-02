@@ -59,7 +59,7 @@
             </section>
 
    
-    <script src="{{ asset('temp/custom/js/jquery.min.js') }}"></script>
+    <script src="{{ request()->getBasePath() }}/temp/custom/js/jquery.min.js"></script>
 	<script type="text/javascript">
 $(document).ready(function(){
 	

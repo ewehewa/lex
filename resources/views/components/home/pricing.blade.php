@@ -1137,7 +1137,7 @@ if ($settings->redirect_url != null or !empty($settings->redirect_url)) {
     #hero {
       width: 100%;
       height: 70vh;
-      background: url("{{ asset('temp/custom/img/black.jpg') }}") top center;
+      background: url("{{ request()->getBasePath() }}/temp/custom/img/black.jpg") top center;
       background-size: cover;
       position: relative;
       padding: 0;
@@ -1328,7 +1328,7 @@ if ($settings->redirect_url != null or !empty($settings->redirect_url)) {
               <div class="col-md-6 d-flex align-items-stretch" data-aos="fade-up">
                 <div class="card">
                   <div class="card-img">
-                    <img src="{{ asset('temp/custom/img/foreximg.jpg') }}" alt="...">
+                    <img src="{{ request()->getBasePath() }}/temp/custom/img/foreximg.jpg" alt="...">
                   </div>
                   <div class="card-body">
                     <h5 class="card-title"><a href="#">Forex Pricing</a></h5>
@@ -1340,7 +1340,7 @@ if ($settings->redirect_url != null or !empty($settings->redirect_url)) {
               <div class="col-md-6 d-flex align-items-stretch" data-aos="fade-up">
                 <div class="card">
                   <div class="card-img">
-                    <img src="{{ asset('temp/custom/img/cryptoimg.jpg') }}" alt="...">
+                    <img src="{{ request()->getBasePath() }}/temp/custom/img/cryptoimg.jpg" alt="...">
                   </div>
                   <div class="card-body">
                     <h5 class="card-title"><a href="#">Cryptocurrency Pricing</a></h5>
@@ -1365,7 +1365,7 @@ if ($settings->redirect_url != null or !empty($settings->redirect_url)) {
               <div class="col-md-6 d-flex align-items-stretch" data-aos="fade-up">
                 <div class="card">
                   <div class="card-img">
-                    <img src="{{ asset('temp/custom/img/oilgas.jpg') }}" alt="...">
+                    <img src="{{ request()->getBasePath() }}/temp/custom/img/oilgas.jpg" alt="...">
                   </div>
                   <div class="card-body">
                     <h5 class="card-title"><a href="#">Commodities Pricing</a></h5>

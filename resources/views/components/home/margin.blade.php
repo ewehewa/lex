@@ -971,7 +971,7 @@ h1, h2, h3, h4, h5, h6 {
                 text-align: center !important;
             }
             .hero {
-                background: #fafafa url("{{ asset('temp/custom/img/hb-forex-desk.html') }}") no-repeat;
+                background: #fafafa url("{{ request()->getBasePath() }}/temp/custom/img/hb-forex-desk.html") no-repeat;
                 background-size: auto;
                 height: 500px;
                 width: 100%;
@@ -1038,7 +1038,7 @@ h1, h2, h3, h4, h5, h6 {
                 .hero {
                     text-align: center;
                     height: 390px;
-                    background-image: url("{{ asset('temp/custom/img/hb-forex-tab.html') }}");
+                    background-image: url("{{ request()->getBasePath() }}/temp/custom/img/hb-forex-tab.html");
                     padding-top: 30px;
                 }
             }
@@ -1092,7 +1092,7 @@ h1, h2, h3, h4, h5, h6 {
             }
 
             .its-easy-to-open-an-account {
-                background-image: url("{{ asset('temp/custom/extra/images/white-wash6f4e6f4e.html?width=100') }}");
+                background-image: url("{{ request()->getBasePath() }}/temp/custom/extra/images/white-wash6f4e6f4e.html?width=100");
                 background-position: center;
                 color: #fff;
             }
@@ -1219,7 +1219,7 @@ h1, h2, h3, h4, h5, h6 {
 #hero {
   width: 100%;
   height: 70vh;
-  background: url("{{ asset('temp/custom/img/margin.png') }}") top center;
+  background: url("{{ request()->getBasePath() }}/temp/custom/img/margin.png") top center;
   background-size: cover;
   position: relative;
   padding: 0;
