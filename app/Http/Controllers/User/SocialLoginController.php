@@ -4,7 +4,7 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use Jenssegers\Agent\Agent;
+use App\Helpers\Agent;
 use App\Models\Settings;
 use App\Models\CryptoAccount;
 use Illuminate\Http\Request;

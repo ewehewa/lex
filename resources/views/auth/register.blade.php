@@ -322,39 +322,14 @@
                                             <i data-lucide="dollar-sign" class="h-5 w-5 text-gray-400"></i>
                                         </div>
                                         <select id="currency" name="currency" x-model="formData.currency"
-                                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 appearance-none"
+                                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 appearance-none text-dark"
                                             required>
                                             <option value="" disabled selected>Select your currency</option>
-                                            <option value="USD" {{ old('currency')=='USD' ? 'selected' : '' }}>USD - US
-                                                Dollar</option>
-                                            <option value="EUR" {{ old('currency')=='EUR' ? 'selected' : '' }}>EUR -
-                                                Euro</option>
-                                            <option value="GBP" {{ old('currency')=='GBP' ? 'selected' : '' }}>GBP -
-                                                British Pound</option>
-                                            <option value="NGN" {{ old('currency')=='NGN' ? 'selected' : '' }}>NGN -
-                                                Nigerian Naira</option>
-                                            <option value="CAD" {{ old('currency')=='CAD' ? 'selected' : '' }}>CAD -
-                                                Canadian Dollar</option>
-                                            <option value="AUD" {{ old('currency')=='AUD' ? 'selected' : '' }}>AUD -
-                                                Australian Dollar</option>
-                                            <option value="JPY" {{ old('currency')=='JPY' ? 'selected' : '' }}>JPY -
-                                                Japanese Yen</option>
-                                            <option value="CNY" {{ old('currency')=='CNY' ? 'selected' : '' }}>CNY -
-                                                Chinese Yuan</option>
-                                            <option value="INR" {{ old('currency')=='INR' ? 'selected' : '' }}>INR -
-                                                Indian Rupee</option>
-                                            <option value="ZAR" {{ old('currency')=='ZAR' ? 'selected' : '' }}>ZAR -
-                                                South African Rand</option>
-                                            <option value="BRL" {{ old('currency')=='BRL' ? 'selected' : '' }}>BRL -
-                                                Brazilian Real</option>
-                                            <option value="RUB" {{ old('currency')=='RUB' ? 'selected' : '' }}>RUB -
-                                                Russian Ruble</option>
-                                            <option value="MXN" {{ old('currency')=='MXN' ? 'selected' : '' }}>MXN -
-                                                Mexican Peso</option>
-                                            <option value="CHF" {{ old('currency')=='CHF' ? 'selected' : '' }}>CHF -
-                                                Swiss Franc</option>
-                                            <option value="PHP" {{ old('currency')=='PHP' ? 'selected' : '' }}>NGN -
-                                                Philippine Peso</option>
+                                            @foreach ($currencies as $key => $currSymbol)
+                                                <option value="{{ $key }}" {{ old('currency') == $key ? 'selected' : '' }}>
+                                                    {{ $key }} ({{ html_entity_decode($currSymbol) }})
+                                                </option>
+                                            @endforeach
                                         </select>
                                         <div class="absolute inset-y-0 right-0 flex items-center pr-3">
                                             <i data-lucide="chevron-down" class="h-5 w-5 text-gray-400"></i>

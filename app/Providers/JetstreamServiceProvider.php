@@ -12,7 +12,7 @@ use Laravel\Fortify\Fortify;
 use Illuminate\Support\Facades\DB;
 use App\Models\Settings;
 use App\Models\Activity;
-use Jenssegers\Agent\Agent;
+use App\Helpers\Agent;
 
 class JetstreamServiceProvider extends ServiceProvider
 {
@@ -75,10 +75,12 @@ class JetstreamServiceProvider extends ServiceProvider
 
         Fortify::registerView(function () {
             include 'get_user_ip_info.php';        
+            include app_path('Http/Controllers/Admin/currencies.php');
             return view('auth.register', [
                 'title' => 'Register an Account',
                 'user_country'=>$user_country,
                 'countries'=>$countries,
+                'currencies'=>$currencies,
                 'settings' => Settings::where('id','1')->first(),
             ]);
         });

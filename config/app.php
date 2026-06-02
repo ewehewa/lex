@@ -165,13 +165,8 @@ return [
         Unicodeveloper\Paystack\PaystackServiceProvider::class,
         Maatwebsite\Excel\ExcelServiceProvider::class,
         Laravel\Socialite\SocialiteServiceProvider::class,
-        Jenssegers\Agent\AgentServiceProvider::class,
         App\Providers\SettingsServiceProvider::class,
         LaravelPWA\Providers\LaravelPWAServiceProvider::class,
-        /*
-         * Package Service Providers...
-         */
-        KingFlamez\Rave\RaveServiceProvider::class,
         /*
          * Application Service Providers...
          */
@@ -236,8 +231,6 @@ return [
         'View' => Illuminate\Support\Facades\View::class,
         'Excel' => Maatwebsite\Excel\Facades\Excel::class,
         'Socialite' => Laravel\Socialite\Facades\Socialite::class,
-        'Agent' => Jenssegers\Agent\Facades\Agent::class,
-        'Rave' => KingFlamez\Rave\Facades\Rave::class,
     ],
 
 ];
