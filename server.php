@@ -18,4 +18,16 @@ if ($uri !== '/' && file_exists(__DIR__.'/public'.$uri)) {
     return false;
 }
 
+// Serve files from storage/app/public directly for php artisan serve
+if (str_starts_with($uri, '/storage/app/public/')) {
+    $filePath = __DIR__ . $uri;
+    if (file_exists($filePath) && is_file($filePath)) {
+        $mime = mime_content_type($filePath) ?: 'application/octet-stream';
+        header("Content-Type: $mime");
+        readfile($filePath);
+        exit;
+    }
+}
+
 require_once __DIR__.'/public/index.php';
+
