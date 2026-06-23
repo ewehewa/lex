@@ -26,9 +26,9 @@
                                         <div>
                                             <form>
                                                 <div class="input-group">
-                                                    <input wire:model.debounce.500ms='searchvalue'
+                                                    <input wire:model.live.debounce.500ms='searchvalue'
                                                         class="form-control form-control-sm shadow-none search  text-{{ $text }}"
-                                                        type="search" placeholder="name, username or email"
+                                                        type="search" placeholder="name, username, email or phone"
                                                         aria-label="search" />
                                                 </div>
                                             </form>

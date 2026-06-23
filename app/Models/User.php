@@ -100,11 +100,20 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public static function search($search): \Illuminate\Database\Eloquent\Builder
     {
-        return empty($search) ? static::query()
-            : static::query()->where('id', 'like', '%' . $search . '%')
-            ->orWhere('name', 'like', '%' . $search . '%')
-            ->orWhere('username', 'like', '%' . $search . '%')
-            ->orWhere('email', 'like', '%' . $search . '%');
+        $query = static::query();
+
+        if (empty($search)) {
+            return $query;
+        }
+
+        $term = '%' . $search . '%';
+
+        return $query->where(function ($q) use ($term) {
+            $q->where('name', 'like', $term)
+              ->orWhere('username', 'like', $term)
+              ->orWhere('email', 'like', $term)
+              ->orWhere('phone', 'like', $term);
+        });
     }
 
     /**
