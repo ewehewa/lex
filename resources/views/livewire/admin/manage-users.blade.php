@@ -138,33 +138,28 @@
                                     </table>
                                 </div>
                             </div>
-                            <div class="card-footer  py-2">
-                                <div class="row flex-between-center">
-                                    <div class="col-auto">
-                                        <select wire:model='pagenum' class="form-control  text-{{ $text }}">
+                            <div class="card-footer py-2">
+                                <div class="row align-items-center">
+                                    <div class="col-12 col-md-auto mb-2 mb-md-0 d-flex flex-wrap">
+                                        <select wire:model='pagenum' class="form-control form-control-sm text-{{ $text }} mr-1 mb-1" style="width:auto">
                                             <option>10</option>
                                             <option>20</option>
                                             <option>50</option>
                                             <option>100</option>
                                             <option>200</option>
                                         </select>
-                                    </div>
-                                    <div class="col-auto">
-                                        <select wire:model='orderby' class="form-control  text-{{ $text }}">
+                                        <select wire:model='orderby' class="form-control form-control-sm text-{{ $text }} mr-1 mb-1" style="width:auto">
                                             <option value="id">id</option>
                                             <option value="name">Name</option>
                                             <option value="email">Email</option>
                                             <option value="created_at">Sign up date</option>
                                         </select>
-                                    </div>
-                                    <div class="col-auto">
-                                        <select wire:model='orderdirection'
-                                            class="form-control  text-{{ $text }}">
+                                        <select wire:model='orderdirection' class="form-control form-control-sm text-{{ $text }} mb-1" style="width:auto">
                                             <option value="desc">Descending</option>
                                             <option value="asc">Ascending</option>
                                         </select>
                                     </div>
-                                    <div class="col-auto">
+                                    <div class="col-12 col-md-auto">
                                         {!! $users->links() !!}
                                     </div>
                                 </div>
