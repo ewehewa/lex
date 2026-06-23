@@ -37,7 +37,7 @@
         <!-- Bootstrap Notify -->
         <script src="{{ asset('dash/js/plugin/bootstrap-notify/bootstrap-notify.min.js') }} "></script>
         <script src="{{ asset('dash/js/plugin/sweetalert/sweetalert.min.js') }} "></script>
-        <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.8.1/dist/alpine.min.js" defer></script>
+        {{-- Alpine.js is bundled with Livewire 3 — do not load separately --}}
         <script src="https://cdn.jsdelivr.net/npm/chart.js@3.2.1/dist/chart.min.js"></script>
         {{-- <script src="{{ asset('js/app.js') }}"></script> --}}
         <!--PayPal-->

@@ -71,6 +71,16 @@ class ManageUsers extends Component
         ]);
     }
 
+    public function updatedSearchvalue()
+    {
+        $this->resetPage();
+    }
+
+    public function updatedPagenum()
+    {
+        $this->resetPage();
+    }
+
     public function updatedCheckrecord()
     {
         $this->selectAll = false;
