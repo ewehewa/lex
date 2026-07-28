@@ -1091,6 +1091,7 @@
     @yield('scripts')
 
 
+@include('partials.smartsupp')
 </body>
 
 </html>

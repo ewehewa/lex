@@ -194,6 +194,7 @@ function googleTranslateElementInit() {
 </script>
 
 <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+@include('partials.smartsupp')
 </body>
 
 </html>

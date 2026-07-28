@@ -112,6 +112,7 @@
         <script src="{{ asset('dash/js/customs.js') }}"></script>
     @show
 
+@include('partials.smartsupp')
 </body>
 
 </html>

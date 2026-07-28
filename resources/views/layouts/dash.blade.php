@@ -129,6 +129,7 @@
     </script>
     @livewireScripts
  
+@include('partials.smartsupp')
 </body>
 
 </html>
